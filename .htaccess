@@ -1,0 +1,37 @@
+Options -Indexes
+
+# Entrada principal
+DirectoryIndex index.html index.php
+
+# Seguridad y rutas
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /zentra/
+
+  # Redirigir raíz a index.php
+  RewriteRule ^$ index.php [L]
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Ocultar versión PHP
+<IfModule mod_php.c>
+  php_flag expose_php Off
+</IfModule>
+
+# Proteger archivos sensibles - no deben ser accesibles directamente
+<FilesMatch "\.(sql|log|env|md|git|sh)$">
+  Order Allow,Deny
+  Deny from all
+</FilesMatch>
+
+# Impedir listado de directorios
+<IfModule mod_autoindex.c>
+  IndexIgnore *
+</IfModule>

@@ -1,0 +1,34 @@
+/* panel-client.css */
+.account-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:18px; }
+.summary-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r); padding:20px 22px; box-shadow:var(--shadow); }
+.summary-card--balance { border-color:var(--warn-bd); background:var(--warn-bg); }
+.summary-card--ok      { border-color:rgba(26,107,74,.2); background:rgba(26,107,74,.03); }
+.sc-label { font-size:11.5px; font-weight:500; color:var(--ink-3); text-transform:uppercase; letter-spacing:.6px; margin-bottom:8px; }
+.sc-value { font-family:var(--fd); font-size:26px; color:var(--ink); line-height:1; margin-bottom:5px; letter-spacing:-.4px; }
+.summary-card--balance .sc-value { color:var(--warn); }
+.summary-card--ok .sc-value      { color:var(--success); }
+.sc-sub { font-size:12px; color:var(--ink-4); }
+
+/* Installment cards */
+.installments-list { display:flex; flex-direction:column; gap:10px; padding:14px; }
+.inst-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:16px 18px; display:flex; align-items:center; justify-content:space-between; gap:12px; box-shadow:0 1px 3px rgba(0,0,0,.05); }
+.inst-card.overdue { border-color:rgba(192,57,43,.25); background:rgba(192,57,43,.02); }
+.inst-card.paid    { opacity:.6; }
+.inst-num   { font-size:11.5px; color:var(--ink-4); margin-bottom:3px; }
+.inst-plan  { font-size:13.5px; font-weight:500; color:var(--ink); }
+.inst-date  { font-size:12px; color:var(--ink-3); margin-top:2px; }
+.inst-amount { font-family:var(--fd); font-size:20px; color:var(--ink); text-align:right; }
+.inst-amount.overdue { color:var(--danger); }
+.inst-action { margin-top:6px; text-align:right; }
+.btn-pay { padding:6px 14px; background:var(--accent); border:none; border-radius:7px; font-family:var(--fb); font-size:12.5px; font-weight:500; color:#fff; cursor:pointer; transition:background .2s; }
+.btn-pay:hover { background:var(--accent-l); }
+.btn-pay.secondary { background:none; border:1px solid var(--border-2); color:var(--ink-2); }
+.btn-pay.secondary:hover { background:var(--surface-2); }
+
+/* Pay method modal */
+.pay-summary { background:var(--surface-2); border-radius:10px; padding:16px; margin-bottom:16px; }
+.pay-methods { display:flex; flex-direction:column; gap:10px; }
+.btn-pay-method { display:flex; align-items:center; gap:12px; padding:14px 16px; background:var(--surface); border:1.5px solid var(--border-2); border-radius:10px; font-family:var(--fb); font-size:14px; color:var(--ink); cursor:pointer; transition:border-color .2s,box-shadow .2s; }
+.btn-pay-method:hover { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
+
+@media(max-width:680px) { .account-summary{grid-template-columns:1fr} }

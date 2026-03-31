@@ -1,0 +1,302 @@
+/* ============================================================
+   PayFlow — panel-superadmin.css
+   ============================================================ */
+
+/* ── Badge superadmin en sidebar ── */
+.sa-badge {
+  display: inline-block;
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  margin: 0 18px 20px;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,.2);
+}
+
+/* ── Toolbar de filtros ── */
+.sa-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.sa-toolbar .search-input { flex: 1; min-width: 200px; }
+
+/* ── Grid de tarjetas ── */
+.tenants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+/* ── Tarjeta de negocio ── */
+.tenant-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: box-shadow .2s, transform .15s;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.tenant-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.1); transform: translateY(-1px); }
+.tenant-card.suspended { opacity: .65; }
+
+.tenant-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.tenant-logo {
+  width: 46px; height: 46px;
+  border-radius: 12px;
+  background: var(--accent-glow);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--fd);
+  font-size: 22px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tenant-card-badges { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+.tenant-name  { font-family: var(--fd); font-size: 18px; color: var(--ink); margin-bottom: 2px; line-height: 1.2; }
+.tenant-slug  { font-size: 11.5px; color: var(--ink-4); margin-bottom: 4px; font-family: monospace; }
+.tenant-email { font-size: 12.5px; color: var(--ink-3); margin-bottom: 16px; }
+
+/* Stats */
+.tenant-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+.ts-item { text-align: center; }
+
+/* Acciones */
+.tenant-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.btn-ta {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  background: none;
+  font-family: var(--fb);
+  font-size: 12px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.btn-ta:hover { background: var(--surface-2); }
+.btn-ta.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-ta.primary:hover { background: var(--accent-l); }
+.btn-ta.danger { color: var(--danger); border-color: rgba(192,57,43,.25); }
+.btn-ta.danger:hover { background: var(--danger-bg); }
+.btn-ta.success { color: var(--success); border-color: rgba(26,107,74,.25); }
+.btn-ta.success:hover { background: rgba(26,107,74,.06); }
+
+/* Skeleton loader */
+.tenant-skeleton {
+  height: 260px;
+  border-radius: var(--r);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+  background-size: 200% 100%;
+  animation: shimmer-full 1.4s infinite;
+}
+@keyframes shimmer-full {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* ── Banner de impersonación (dentro del panel-admin cuando el SA accede) ── */
+.impersonate-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 20px;
+  background: #7c3aed;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 150;
+  flex-shrink: 0;
+}
+.impersonate-bar a {
+  color: #fff;
+  text-decoration: none;
+  background: rgba(255,255,255,.2);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  transition: background .15s;
+  white-space: nowrap;
+}
+.impersonate-bar a:hover { background: rgba(255,255,255,.3); }
+
+/* ── Slug input wrap ── */
+.slug-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border-2);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: border-color .2s, box-shadow .2s;
+}
+.slug-wrap:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.slug-prefix {
+  padding: 9px 10px;
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--ink-4);
+  border-right: 1px solid var(--border-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.slug-wrap input {
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Modal error ── */
+.modal-err {
+  font-size: 13px;
+  color: var(--danger);
+  background: var(--danger-bg);
+  border: 1px solid rgba(192,57,43,.18);
+  border-radius: 8px;
+  padding: 9px 13px;
+  display: none;
+}
+.modal-err.visible { display: block; }
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .tenants-grid { grid-template-columns: 1fr; }
+  .sa-toolbar { flex-direction: column; align-items: stretch; }
+}
+
+
+.card-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ts-val { font-size: 28px; font-weight: 600; color: var(--ink); font-family: var(--fd); line-height: 1; }
+.ts-lbl { font-size: 13px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px;}
+.ts-footer { font-size: 11px; color: var(--ink-4); margin-top: 4px; }
+.ts-val-list { font-size: 18px; font-weight: 500; display: flex; flex-direction: column; gap: 2px; }
+.audit-item { padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.audit-item:last-child { border-bottom: none; }
+
+.actions-flex {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.badge-tenant {
+    background: var(--surface-2);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+}
+
+/* ── Estética de Acciones y Badges (Admins) ── */
+.badge-tenant {
+    background: var(--surface-2);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    color: var(--ink-2);
+    white-space: nowrap;
+}
+
+.actions-flex {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.btn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--ink-3);
+    transition: all 0.2s ease;
+    position: relative; /* Para el tooltip */
+}
+
+/* Colores al pasar el cursor */
+.btn-icon:hover { background: var(--surface-2); color: var(--ink); }
+.btn-icon.danger:hover { background: var(--danger-bg); color: var(--danger); }
+.btn-icon.success:hover { background: rgba(26,107,74,.1); color: var(--accent); }
+
+/* Tooltips flotantes */
+.tooltip::after {
+    content: attr(aria-label);
+    position: absolute;
+    bottom: 115%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, bottom 0.2s;
+    z-index: 10;
+}
+.tooltip:hover::after {
+    opacity: 1;
+    bottom: 125%;
+}

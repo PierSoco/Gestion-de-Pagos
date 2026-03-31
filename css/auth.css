@@ -1,0 +1,475 @@
+/* ============================================================
+   Zentra — auth.css
+   Tipografía: DM Serif Display (headings) + DM Sans (body)
+   Tema: Oscuro en el panel de marca, claro en el formulario
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --accent:       #1a6b4a;
+  --accent-light: #22896e;
+  --accent-glow:  rgba(26, 107, 74, 0.15);
+  --ink:          #111614;
+  --ink-2:        #3a403d;
+  --ink-3:        #6b7370;
+  --surface:      #ffffff;
+  --surface-2:    #f5f6f5;
+  --border:       rgba(0,0,0,0.10);
+  --border-focus: rgba(26, 107, 74, 0.5);
+  --danger:       #c0392b;
+  --success:      #1a6b4a;
+  --radius:       10px;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   Panel izquierdo — Marca
+   ============================================================ */
+.auth-brand {
+  position: relative;
+  width: 420px;
+  flex-shrink: 0;
+  background: var(--accent);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+@media (max-width: 860px) { .auth-brand { display: none; } }
+
+.brand-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 44px;
+  width: 100%;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: white;
+  letter-spacing: -0.3px;
+}
+
+.brand-tagline {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 0 40px;
+}
+
+.brand-tagline h2 {
+  font-family: var(--font-display);
+  font-size: 38px;
+  line-height: 1.18;
+  color: white;
+  margin-bottom: 18px;
+  letter-spacing: -0.5px;
+}
+
+.brand-tagline h2 em {
+  font-style: italic;
+  color: rgba(255,255,255,0.75);
+}
+
+.brand-tagline p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.65);
+  max-width: 280px;
+}
+
+.brand-stats {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+
+.stat { display: flex; flex-direction: column; gap: 2px; }
+.stat-number { font-family: var(--font-display); font-size: 22px; color: white; }
+.stat-label  { font-size: 11px; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.8px; }
+.stat-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.2); }
+
+/* Mesh decorativo */
+.brand-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 300px 300px at 80% 20%, rgba(255,255,255,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 200px 200px at 10% 80%, rgba(0,0,0,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ============================================================
+   Panel derecho — Formulario
+   ============================================================ */
+.auth-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--surface);
+}
+
+.auth-container {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* Vistas */
+.auth-view {
+  display: none;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: none;
+}
+
+.auth-view.active {
+  display: block;
+  animation: fadeUp 0.4s var(--ease-out) forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   Header de cada vista
+   ============================================================ */
+.auth-header {
+  margin-bottom: 32px;
+}
+
+.auth-header h1 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.auth-header p {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.5;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--ink-3);
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+  transition: color 0.2s;
+}
+.btn-back:hover { color: var(--ink); }
+
+/* ============================================================
+   Botón Google
+   ============================================================ */
+.btn-google {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.btn-google:hover {
+  background: var(--surface-2);
+  border-color: rgba(0,0,0,0.18);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.btn-google:active { background: #ebebea; }
+
+/* ============================================================
+   Divider
+   ============================================================ */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ============================================================
+   Campos del formulario
+   ============================================================ */
+form { display: flex; flex-direction: column; gap: 18px; }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.label-link {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--ink-3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.label-link:hover { color: var(--accent); }
+
+input[type="email"],
+input[type="password"],
+input[type="text"] {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+input::placeholder { color: rgba(0,0,0,0.28); }
+
+/* Input con botón de ojo */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap input {
+  padding-right: 42px;
+}
+
+.toggle-pw {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 2px;
+  cursor: pointer;
+  color: var(--ink-3);
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.toggle-pw:hover { color: var(--ink); }
+.toggle-pw.active { color: var(--accent); }
+
+/* Checkbox */
+.field-check { margin-top: -4px; }
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-3);
+  cursor: pointer;
+  user-select: none;
+}
+
+input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* Errores y éxito */
+.field-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+  display: block;
+}
+
+.form-error {
+  font-size: 13px;
+  color: var(--danger);
+  background: rgba(192, 57, 43, 0.06);
+  border: 1px solid rgba(192, 57, 43, 0.15);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: none;
+}
+.form-error.visible { display: block; }
+
+.form-success {
+  font-size: 13px;
+  color: var(--success);
+  background: rgba(26, 107, 74, 0.06);
+  border: 1px solid rgba(26, 107, 74, 0.2);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: none;
+}
+.form-success.visible { display: block; }
+
+/* ============================================================
+   Medidor de fuerza de contraseña
+   ============================================================ */
+.pw-strength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  display: none;
+}
+.pw-strength.visible { display: flex; }
+
+.pw-bar {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.pw-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.3s var(--ease-out), background 0.3s;
+}
+
+#pw-strength-label {
+  font-size: 11px;
+  min-width: 50px;
+  text-align: right;
+  color: var(--ink-3);
+}
+
+/* ============================================================
+   Botón primario
+   ============================================================ */
+.btn-primary {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+  margin-top: 4px;
+}
+
+.btn-primary:hover {
+  background: var(--accent-light);
+  box-shadow: 0 4px 16px rgba(26, 107, 74, 0.28);
+}
+
+.btn-primary:active { transform: scale(0.99); }
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Spinner */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin { animation: spin 0.8s linear infinite; }
+
+/* ============================================================
+   Estados de validación en inputs
+   ============================================================ */
+input.invalid {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.1);
+}
+
+input.valid {
+  border-color: rgba(26, 107, 74, 0.4);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 480px) {
+  .auth-panel { padding: 32px 20px; }
+  .auth-header h1 { font-size: 26px; }
+}
